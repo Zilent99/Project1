@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <!-- Font Awesome Link for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Base Styles & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #121212; /* Nearly Black Background */
+            color: #e0e0e0; /* Light Gray Text for readability */
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #1e1e1e; /* Darker Nav Bar */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        nav .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3792ff; /* Brightened accent blue for dark mode */
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #b0b0b0;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #3792ff;
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 20px 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            position: relative;
+            color: #ffffff;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: #3792ff;
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Hero / About Section */
+        #about {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding-top: 150px;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .about-content h1 span {
+            color: #3792ff;
+        }
+
+        .about-content h3 {
+            font-size: 24px;
+            color: #a0a0a0;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: #cccccc;
+        }
+
+        .about-img {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-img img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #3792ff;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .skill-badge {
+            background: #2a2a2a; /* Darker skill badges */
+            color: #e0e0e0;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 16px;
+            border: 1px solid #3a3a3a;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: #1e1e1e; /* Dark container for cards */
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #2a2a2a;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .project-info p {
+            color: #aaaaaa;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .project-link {
+            text-decoration: none;
+            color: #3792ff;
+            font-weight: bold;
+        }
+
+        /* Social / Contact Boxes Section */
+        .social-grid {
+            display: grid;
+            /* Keeps all 5 boxes together on a single row on desktop */
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .social-box {
+            background: #1e1e1e; /* Dark container for contact boxes */
+            padding: 30px 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: 1px solid #2a2a2a;
+            border-top: 4px solid #ccc; /* Colored brand accent line */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-box i {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .social-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            background: #252525; /* Lightens slightly on hover */
+        }
+
+        /* Brand Colors for Text Icons & Borders */
+        .social-box.email { border-top-color: #ea4335; }
+        .social-box.email i { color: #ea4335; }
+
+        .social-box.facebook { border-top-color: #1877f2; }
+        .social-box.facebook i { color: #1877f2; }
+
+        .social-box.instagram { border-top-color: #e1306c; }
+        .social-box.instagram i { color: #e1306c; }
+
+        .social-box.line { border-top-color: #06c755; }
+        .social-box.line i { color: #06c755; }
+
+        .social-box.telegram { border-top-color: #26a5e4; }
+        .social-box.telegram i { color: #26a5e4; }
+
+        .social-box p {
+            font-size: 13px;
+            color: #aaaaaa;
+            font-weight: normal;
+            margin-top: 5px;
+            word-break: break-all; /* Prevents text overflow */
+        }
+
+        /* Footer */
+        footer {
+            background: #1e1e1e;
+            color: #888888;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid #2a2a2a;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #about {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 100px;
+            }
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <div class="logo">MyPortfolio</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Connect</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- About / Hero Section -->
+    <section id="about">
+        <div class="about-content">
+            <h1>Hi, I'm <span>Zilent</span></h1>
+            <h3>Freelance Developer & Designer</h3>
+            <p>Welcome to my portfolio! I am passionate about creating clean, efficient, and user-friendly web applications. I love solving complex problems and turning ideas into digital reality.</p>
+        </div>
+        <div class="about-img">
+            <img src="D:\6BE\Zilent\image\img.png" alt="Profile Picture">
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">My Skills</h2>
+        <div class="skills-container">
+            <span class="skill-badge">HTML5</span>
+            <span class="skill-badge">CSS3</span>
+            <span class="skill-badge">JavaScript</span>
+            <span class="skill-badge">React</span>
+            <span class="skill-badge">Git & GitHub</span>
+            <span class="skill-badge">Responsive Design</span>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">Recent Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>E-Commerce Website</h3>
+                    <p>A fully responsive online store featuring product filters, a shopping cart, and mock checkout functionality.</p>
+                    <a href="#" class="project-link">View Project →</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Task Management App</h3>
+                    <p>A productivity application where users can create, prioritize, edit, and delete daily tasks with persistent data storage.</p>
+                    <a href="#" class="project-link">View Project →</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Weather Dashboard</h3>
+                    <p>A web application fetching real-time weather data from a third-party API based on user-searched cities.</p>
+                    <a href="#" class="project-link">View Project →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connect Section with Icons (All in 1 Row) -->
+    <section id="contact">
+        <h2 class="section-title">Connect With Me</h2>
+        <div class="social-grid">
+            
+            <!-- Email Box -->
+            <a href="mailto:zayarwin996565@gmail.com" class="social-box email" target="_blank">
+                <i class="fa-solid fa-envelope"></i>
+                Email
+                <p>zayarwin996565@gmail.com</p>
+            </a>
+
+            <!-- Facebook Box -->
+            <a href="https://facebook.com/zayarwin996565" class="social-box facebook" target="_blank">
+                <i class="fa-brands fa-facebook"></i>
+                Facebook
+                <p>@zayarwin996565</p>
+            </a>
+
+            <!-- Instagram Box -->
+            <a href="https://instagram.com/zilentt__" class="social-box instagram" target="_blank">
+                <i class="fa-brands fa-instagram"></i>
+                Instagram
+                <p>@zilentt__</p>
+            </a>
+
+            <!-- Line Box -->
+            <a href="https://line.me/R/ti/p/@yourlineid" class="social-box line" target="_blank">
+                <i class="fa-brands fa-line"></i>
+                Line
+                <p>ID: yourlineid</p>
+            </a>
+
+            <!-- Telegram Box -->
+            <a href="https://t.me/Zilentt" class="social-box telegram" target="_blank">
+                <i class="fa-brands fa-telegram"></i>
+                Telegram
+                <p>@Zilentt</p>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Zilent. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
